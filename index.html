@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ZONE X</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="particlesBg"></canvas>
+
+<!-- MAIN MENU -->
+<div id="mainMenu" class="screen active">
+    <div class="menu-glow"></div>
+    <div class="menu-content">
+        <div class="logo-box">
+            <div class="logo-ring ring1"></div>
+            <div class="logo-ring ring2"></div>
+            <h1 class="logo">ZONE X</h1>
+        </div>
+        <p class="tagline">FIVE GAMES • ONE SURVIVOR • NO MERCY</p>
+        <div class="menu-cards-preview">
+            <div class="mini-card mc1"><span class="mc-suit">♠</span><span class="mc-num">3</span></div>
+            <div class="mini-card mc2"><span class="mc-suit">♦</span><span class="mc-num">7</span></div>
+            <div class="mini-card mc3"><span class="mc-suit">♣</span><span class="mc-num">J</span></div>
+            <div class="mini-card mc4"><span class="mc-suit">♥</span><span class="mc-num">Q</span></div>
+            <div class="mini-card mc5"><span class="mc-suit">♠</span><span class="mc-num">K</span></div>
+        </div>
+        <button class="btn-enter" onclick="showCardSelect()">
+            <span class="btn-text">ENTER THE ZONE</span>
+            <span class="btn-arrow">→</span>
+        </button>
+        <p class="footer-text">Press ENTER or click to begin</p>
+    </div>
+</div>
+
+<!-- CARD SELECT -->
+<div id="cardSelect" class="screen">
+    <div class="select-header">
+        <div class="sh-left">
+            <span class="sh-label">ZONE X</span>
+            <span class="sh-divider">|</span>
+            <span class="sh-status">CHALLENGE SELECT</span>
+        </div>
+        <div class="sh-right">
+            <span id="livesBar" class="lives-display">♥ ♥ ♥</span>
+            <span class="sh-divider">|</span>
+            <span class="cleared-display">CLEARED: <span id="clearedCount">0</span>/5</span>
+        </div>
+    </div>
+    <h2 class="select-title">CHOOSE YOUR FATE</h2>
+    <p class="select-sub">Clear all 5 challenges to escape the Zone.</p>
+    <div class="cards-row">
+
+        <div class="game-card gc-blue" onclick="startArena(1)">
+            <div class="gc-header"><span class="gc-suit">♠</span><span class="gc-num">3</span></div>
+            <div class="gc-preview"><canvas id="prevCanvas1" width="160" height="90"></canvas></div>
+            <div class="gc-info">
+                <h3 class="gc-name">SHADOW MAZE</h3>
+                <p class="gc-desc">Invisible maze. Walls glow near you.</p>
+                <div class="gc-controls"><span class="key-icon">←→↑↓</span><span class="gc-ctrl-text">MOVE</span></div>
+                <div class="gc-diff"><div class="diff-pip active"></div><div class="diff-pip"></div><div class="diff-pip"></div><span class="diff-text easy">EASY</span></div>
+            </div>
+        </div>
+
+        <div class="game-card gc-red" onclick="startArena(2)">
+            <div class="gc-header"><span class="gc-suit red">♦</span><span class="gc-num red">7</span></div>
+            <div class="gc-preview"><canvas id="prevCanvas2" width="160" height="90"></canvas></div>
+            <div class="gc-info">
+                <h3 class="gc-name red">PATTERN PANIC</h3>
+                <p class="gc-desc">Watch. Remember. Repeat. Or die.</p>
+                <div class="gc-controls"><span class="key-icon">1234</span><span class="gc-ctrl-text">SELECT</span></div>
+                <div class="gc-diff"><div class="diff-pip active"></div><div class="diff-pip active"></div><div class="diff-pip"></div><span class="diff-text med">MEDIUM</span></div>
+            </div>
+        </div>
+
+        <div class="game-card gc-green" onclick="startArena(3)">
+            <div class="gc-header"><span class="gc-suit green">♣</span><span class="gc-num green">J</span></div>
+            <div class="gc-preview"><canvas id="prevCanvas3" width="160" height="90"></canvas></div>
+            <div class="gc-info">
+                <h3 class="gc-name green">GRAVITY SHIFT</h3>
+                <p class="gc-desc">Flip gravity. Dodge walls. Survive.</p>
+                <div class="gc-controls"><span class="key-icon">SPACE</span><span class="gc-ctrl-text">FLIP</span></div>
+                <div class="gc-diff"><div class="diff-pip active"></div><div class="diff-pip active"></div><div class="diff-pip active"></div><span class="diff-text hard">HARD</span></div>
+            </div>
+        </div>
+
+        <div class="game-card gc-orange" onclick="startArena(4)">
+            <div class="gc-header"><span class="gc-suit orange">♥</span><span class="gc-num orange">Q</span></div>
+            <div class="gc-preview"><canvas id="prevCanvas4" width="160" height="90"></canvas></div>
+            <div class="gc-info">
+                <h3 class="gc-name orange">WIRE DEFUSE</h3>
+                <p class="gc-desc">Cut the right wires. Wrong = BOOM.</p>
+                <div class="gc-controls"><span class="key-icon">CLICK</span><span class="gc-ctrl-text">CUT WIRE</span></div>
+                <div class="gc-diff"><div class="diff-pip active"></div><div class="diff-pip active"></div><div class="diff-pip"></div><span class="diff-text med">MEDIUM</span></div>
+            </div>
+        </div>
+
+        <div class="game-card gc-purple" onclick="startArena(5)">
+            <div class="gc-header"><span class="gc-suit purple">♠</span><span class="gc-num purple">K</span></div>
+            <div class="gc-preview"><canvas id="prevCanvas5" width="160" height="90"></canvas></div>
+            <div class="gc-info">
+                <h3 class="gc-name purple">FLOOR FALL</h3>
+                <p class="gc-desc">Glass bridge. Wrong tile = death.</p>
+                <div class="gc-controls"><span class="key-icon">←→</span><span class="gc-ctrl-text">CHOOSE</span></div>
+                <div class="gc-diff"><div class="diff-pip active"></div><div class="diff-pip active"></div><div class="diff-pip active"></div><span class="diff-text hard">HARD</span></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- TUTORIAL -->
+<div id="tutorialScreen" class="screen">
+    <div class="tut-box">
+        <div class="tut-badge" id="tutBadge">♠ 3</div>
+        <h2 id="tutTitle" class="tut-title">SHADOW MAZE</h2>
+        <div id="tutContent" class="tut-content"></div>
+        <div class="tut-keys" id="tutKeys"></div>
+        <button class="btn-enter" onclick="closeTutorial()">
+            <span class="btn-text">START</span><span class="btn-arrow">→</span>
+        </button>
+    </div>
+</div>
+
+<!-- ARENA 1 -->
+<div id="arena1Screen" class="screen">
+    <div class="hud hud-blue">
+        <div class="hud-left"><span id="a1lives" class="hud-lives">♥♥♥</span></div>
+        <div class="hud-center"><span class="hud-arena-name">♠ SHADOW MAZE</span></div>
+        <div class="hud-right"><div class="timer-ring"><span id="a1timer" class="timer-num">60</span></div></div>
+    </div>
+    <canvas id="canvas1" width="1100" height="500" tabindex="0"></canvas>
+    <div class="hud-bottom hud-blue-bot"><span id="a1hint" class="hint-text">🔍 Follow the golden arrow</span></div>
+</div>
+
+<!-- ARENA 2 -->
+<div id="arena2Screen" class="screen">
+    <div class="hud hud-red">
+        <div class="hud-left"><span id="a2lives" class="hud-lives">♥♥♥</span></div>
+        <div class="hud-center"><span class="hud-arena-name red">♦ PATTERN PANIC</span></div>
+        <div class="hud-right"><span id="a2round" class="round-num">Round 1</span></div>
+    </div>
+    <canvas id="canvas2" width="1100" height="500" tabindex="0"></canvas>
+    <div class="hud-bottom hud-red-bot"><span id="a2hint" class="hint-text">👁 Watch carefully</span></div>
+</div>
+
+<!-- ARENA 3 -->
+<div id="arena3Screen" class="screen">
+    <div class="hud hud-green">
+        <div class="hud-left"><span id="a3lives" class="hud-lives">♥♥♥</span></div>
+        <div class="hud-center"><span class="hud-arena-name green">♣ GRAVITY SHIFT</span></div>
+        <div class="hud-right"><span id="a3score" class="score-num">0m</span></div>
+    </div>
+    <canvas id="canvas3" width="1100" height="500" tabindex="0"></canvas>
+    <div class="hud-bottom hud-green-bot"><span class="hint-text">SPACE = Flip Gravity | 100m to WIN</span></div>
+</div>
+
+<!-- ARENA 4 -->
+<div id="arena4Screen" class="screen">
+    <div class="hud hud-orange">
+        <div class="hud-left"><span id="a4lives" class="hud-lives">♥♥♥</span></div>
+        <div class="hud-center"><span class="hud-arena-name orange">♥ WIRE DEFUSE</span></div>
+        <div class="hud-right"><div class="timer-ring timer-orange"><span id="a4timer" class="timer-num orange">45</span></div></div>
+    </div>
+    <canvas id="canvas4" width="1100" height="500" tabindex="0"></canvas>
+    <div class="hud-bottom hud-orange-bot"><span id="a4hint" class="hint-text">💣 Click the correct wire to cut</span></div>
+</div>
+
+<!-- ARENA 5 -->
+<div id="arena5Screen" class="screen">
+    <div class="hud hud-purple">
+        <div class="hud-left"><span id="a5lives" class="hud-lives">♥♥♥</span></div>
+        <div class="hud-center"><span class="hud-arena-name purple">♠ FLOOR FALL</span></div>
+        <div class="hud-right"><span id="a5step" class="score-num purple">Step 0/10</span></div>
+    </div>
+    <canvas id="canvas5" width="1100" height="500" tabindex="0"></canvas>
+    <div class="hud-bottom hud-purple-bot"><span id="a5hint" class="hint-text">🔲 Choose LEFT or RIGHT tile</span></div>
+</div>
+
+<!-- DEATH -->
+<div id="deathScreen" class="screen">
+    <div class="death-box">
+        <div class="death-skull">☠</div>
+        <h1 class="death-text">ELIMINATED</h1>
+        <div class="death-line"></div>
+        <p class="death-sub">The Zone takes what it wants.</p>
+        <p id="deathLivesLeft" class="death-lives"></p>
+        <button class="btn-enter" onclick="continueGame()"><span class="btn-text">CONTINUE</span><span class="btn-arrow">→</span></button>
+        <button class="btn-ghost" onclick="goHome()">QUIT</button>
+    </div>
+</div>
+
+<!-- GAME OVER -->
+<div id="gameOverScreen" class="screen">
+    <div class="over-box">
+        <div class="over-x">✕</div>
+        <h1 class="over-text">GAME OVER</h1>
+        <div class="over-line"></div>
+        <p class="over-sub">All lives lost.</p>
+        <p class="over-score">Challenges survived: <span id="overScore">0</span>/5</p>
+        <button class="btn-enter" onclick="restartGame()"><span class="btn-text">RETRY</span><span class="btn-arrow">↺</span></button>
+        <button class="btn-ghost" onclick="goHome()">QUIT</button>
+    </div>
+</div>
+
+<!-- VICTORY -->
+<div id="victoryScreen" class="screen">
+    <div class="victory-box">
+        <div class="trophy-icon">⬡</div>
+        <h1 class="victory-text">ZONE CLEARED</h1>
+        <div class="victory-line"></div>
+        <p class="victory-sub">You survived all 5 challenges.</p>
+        <p class="victory-sub">Freedom is yours.</p>
+        <button class="btn-gold" onclick="restartGame()"><span class="btn-text">PLAY AGAIN</span><span class="btn-arrow">→</span></button>
+        <button class="btn-ghost" onclick="goHome()">QUIT</button>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
